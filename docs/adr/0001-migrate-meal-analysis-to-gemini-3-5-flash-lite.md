@@ -1,0 +1,3 @@
+# Migrate meal-analysis AI from Gemini 2.5 Flash-Lite to 3.5 Flash-Lite via the new @google/genai SDK
+
+`gemini-2.5-flash-lite` (stable) shuts down 2026-07-22, forcing a change. We stayed within Gemini rather than switching provider (OpenAI/Anthropic) since the deadline is immediate and a same-family swap is lowest-risk. We migrated `@google/generative-ai` → `@google/genai` in the same change rather than deferring it, since the old package is already archived/EOL and we were touching this file anyway. We also replaced the two regex-based JSON extraction fallbacks with native structured output (`responseSchema`), since the new SDK supports it and it removes a known brittleness point at near-zero extra cost.
