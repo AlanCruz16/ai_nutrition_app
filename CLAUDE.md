@@ -36,3 +36,17 @@ Next.js 16 (App Router) + Convex (backend/DB) + Clerk (auth) + Google Gemini (AI
 - `NEXT_PUBLIC_CONVEX_URL` — Convex deployment URL for the client
 - `GEMINI_API_KEY` — Google Generative AI key for `/api/analyze-meal`
 - Standard Clerk publishable/secret keys (via `@clerk/nextjs`)
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues for `AlanCruz16/ai_nutrition_app`, managed via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five canonical labels (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`), unchanged. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context layout — `CONTEXT.md` + `docs/adr/` at the repo root (created lazily by `/domain-modeling`). See `docs/agents/domain.md`.
