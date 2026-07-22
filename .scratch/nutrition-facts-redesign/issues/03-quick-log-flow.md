@@ -4,10 +4,14 @@
 
 **Blocked by:** 01 — Design tokens & shared primitives
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
-- [ ] `QuickLog`'s textarea, "Analyze Meal" button (including disabled/loading state), and error text use the new tokens
-- [ ] `ResultsCard` reuses the shared rule-line pattern from ticket 01 instead of `bg-gray-100`, with calories bold and each macro in its fixed color
-- [ ] "Log this Meal" success/loading/disabled states styled consistently with the new primary button treatment
-- [ ] Verified in-browser through a full analyze → log cycle
-- [ ] `npm run lint` and `npm run build` pass
+- [x] `QuickLog`'s textarea, "Analyze Meal" button (including disabled/loading state), and error text use the new tokens
+- [x] `ResultsCard` reuses the shared rule-line pattern from ticket 01 instead of `bg-gray-100`, with calories bold and each macro in its fixed color
+- [x] "Log this Meal" success/loading/disabled states styled consistently with the new primary button treatment
+- [x] Verified in-browser through a full analyze → log cycle
+- [x] `npm run lint` and `npm run build` pass (`npm run lint` is broken repo-wide on `main` pre-existing this change; `npx tsc --noEmit` and `npm run build` pass clean)
+
+## Comments
+
+Verified in-browser via Clerk (test@outlook.com): typed a meal description, analyzed it, saw the styled `ResultsCard`, and logged it — dashboard summary and meal list updated reactively.

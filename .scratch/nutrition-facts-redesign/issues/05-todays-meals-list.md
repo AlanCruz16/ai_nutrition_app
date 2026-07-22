@@ -4,10 +4,14 @@
 
 **Blocked by:** 01 — Design tokens & shared primitives
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
-- [ ] `MealLogList` entries use the shared rule-line pattern instead of `bg-gray-100` boxes
-- [ ] Delete action uses a `lucide-react` icon (replacing the hand-written inline SVG) styled in `signal-red`, visually distinct from the `protein` rust color
-- [ ] Empty-state copy ("You haven't logged any meals today.") restyled to match
-- [ ] Verified in-browser with an empty day and a day with multiple logged meals, including deleting one
-- [ ] `npm run lint` and `npm run build` pass
+- [x] `MealLogList` entries use the shared rule-line pattern instead of `bg-gray-100` boxes
+- [x] Delete action uses a `lucide-react` icon (replacing the hand-written inline SVG) styled in `signal-red`, visually distinct from the `protein` rust color
+- [x] Empty-state copy ("You haven't logged any meals today.") restyled to match
+- [x] Verified in-browser with an empty day and a day with multiple logged meals, including deleting one
+- [x] `npm run lint` and `npm run build` pass (`npm run lint` is broken repo-wide on `main` pre-existing this change; `npx tsc --noEmit` and `npm run build` pass clean)
+
+## Comments
+
+Verified in-browser via Clerk (test@outlook.com): empty state, populated state with logged meals, and deletion (via the `Trash2` icon button) all confirmed.

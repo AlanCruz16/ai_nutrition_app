@@ -6,6 +6,7 @@ import DetailedLog from '@/components/DetailedLog'
 import MealLogList from '@/components/MealLogList'
 import DashboardSummary from '@/components/DashboardSummary'
 import UserNav from '@/components/UserNav'
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
 import { useQuery } from 'convex/react'
 import { api } from '../../../convex/_generated/api'
 import { useUser } from '@clerk/nextjs'
@@ -19,7 +20,7 @@ export default function Dashboard() {
 
     // While loading auth or data, show loading state
     if (!isLoaded || mealLogs === undefined) {
-        return <div className="p-12 text-center">Loading...</div>
+        return <div className="p-12 text-center font-mono text-ink/70">Loading...</div>
     }
 
     if (!isSignedIn) {
@@ -28,36 +29,23 @@ export default function Dashboard() {
     }
 
     return (
-        <div className="relative flex flex-col items-center min-h-screen bg-gray-100 py-12">
+        <div className="relative flex flex-col items-center min-h-screen bg-paper py-12">
             <UserNav />
             <div className="w-full max-w-2xl space-y-8">
                 <DashboardSummary mealLogs={mealLogs} />
                 <div>
-                    <div className="flex justify-center mb-4 border-b">
-                        <button
-                            onClick={() => setActiveTab('quick')}
-                            className={`px-4 py-2 font-semibold ${activeTab === 'quick'
-                                ? 'border-b-2 border-blue-500 text-blue-600'
-                                : 'text-gray-500'
-                                }`}
-                        >
-                            Quick Log
-                        </button>
-                        <button
-                            onClick={() => setActiveTab('detailed')}
-                            className={`px-4 py-2 font-semibold ${activeTab === 'detailed'
-                                ? 'border-b-2 border-blue-500 text-blue-600'
-                                : 'text-gray-500'
-                                }`}
-                        >
-                            Detailed Log
-                        </button>
-                    </div>
-                    {activeTab === 'quick' ? (
-                        <QuickLog />
-                    ) : (
-                        <DetailedLog />
-                    )}
+                    <Tabs value={activeTab} onValueChange={setActiveTab}>
+                        <TabsList variant="line" className="mb-4 w-full justify-center border-b border-ink/15">
+                            <TabsTrigger value="quick">Quick Log</TabsTrigger>
+                            <TabsTrigger value="detailed">Detailed Log</TabsTrigger>
+                        </TabsList>
+                        <TabsContent value="quick">
+                            <QuickLog />
+                        </TabsContent>
+                        <TabsContent value="detailed">
+                            <DetailedLog />
+                        </TabsContent>
+                    </Tabs>
                 </div>
                 <MealLogList mealLogs={mealLogs} />
             </div>

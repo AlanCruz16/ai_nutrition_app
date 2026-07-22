@@ -5,7 +5,15 @@ import ResultsCard from './ResultsCard'
 import SkeletonLoader from './SkeletonLoader'
 import { useQuery, useMutation } from 'convex/react'
 import { api } from '../../convex/_generated/api'
-// import { Id } from '../../convex/_generated/dataModel'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select'
 
 interface NutritionData {
     calories: number
@@ -13,6 +21,9 @@ interface NutritionData {
     carbs: number
     fat: number
 }
+
+const textareaClass =
+    'w-full rounded-md border border-input bg-transparent p-3 text-sm shadow-xs outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50'
 
 // Recipes are loaded via Convex now
 export default function DetailedLog() {
@@ -57,7 +68,6 @@ export default function DetailedLog() {
                 fat: Math.round(nutrition.fat.estimate),
             }
             setNutritionData(formattedData)
-            // onMealLogged() // Removed as parent updates reactively
         } catch (err) {
             if (err instanceof Error) {
                 setError(err.message)
@@ -89,89 +99,82 @@ export default function DetailedLog() {
     }
 
     return (
-        <div className="p-8 space-y-6 bg-white rounded-lg shadow-md">
-            <h2 className="text-3xl font-bold text-center text-gray-800">Detailed Log</h2>
+        <div className="space-y-6">
             <div className="space-y-4">
-                <div>
-                    <label className="block text-sm font-medium text-gray-700">
+                <div className="space-y-1.5">
+                    <label className="block text-sm font-medium text-ink">
                         Select a saved recipe
                     </label>
-                    <select
-                        onChange={(e) => {
-                            const selectedRecipe = recipes.find(
-                                (r) => r._id === e.target.value
-                            )
+                    <Select
+                        onValueChange={(value) => {
+                            const selectedRecipe = recipes.find((r) => r._id === value)
                             if (selectedRecipe) {
                                 setBatchDescription(selectedRecipe.description)
                             }
                         }}
-                        className="w-full p-2 border border-gray-300 rounded-md"
                     >
-                        <option value="">-- Select a recipe --</option>
-                        {recipes.map((recipe) => (
-                            <option key={recipe._id} value={recipe._id}>
-                                {recipe.name}
-                            </option>
-                        ))}
-                    </select>
+                        <SelectTrigger className="w-full">
+                            <SelectValue placeholder="-- Select a recipe --" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            {recipes.map((recipe) => (
+                                <SelectItem key={recipe._id} value={recipe._id}>
+                                    {recipe.name}
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
                 </div>
-                <div>
-                    <label className="block text-sm font-medium text-gray-700">
+                <div className="space-y-1.5">
+                    <label className="block text-sm font-medium text-ink">
                         Or describe the entire batch of food you cooked
                     </label>
                     <textarea
                         value={batchDescription}
                         onChange={(e) => setBatchDescription(e.target.value)}
                         placeholder="e.g., A large pot of chili with ground beef, beans, tomatoes, and various spices"
-                        className="w-full p-2 border border-gray-300 rounded-md"
+                        className={textareaClass}
                         rows={4}
                     />
-                    <button
+                    <Button
                         onClick={() => setShowSaveRecipe(true)}
-                        className="w-full px-4 py-2 mt-2 font-bold text-white bg-purple-600 rounded-md hover:bg-purple-700"
+                        variant="outline"
+                        className="w-full"
                     >
                         Save as Recipe
-                    </button>
+                    </Button>
                     {showSaveRecipe && (
-                        <div className="mt-2">
-                            <input
+                        <div className="space-y-2">
+                            <Input
                                 type="text"
                                 value={recipeName}
                                 onChange={(e) => setRecipeName(e.target.value)}
                                 placeholder="Recipe Name"
-                                className="w-full p-2 border border-gray-300 rounded-md"
                             />
-                            <button
-                                onClick={handleSaveRecipe}
-                                className="w-full px-4 py-2 mt-2 font-bold text-white bg-green-600 rounded-md hover:bg-green-700"
-                            >
+                            <Button onClick={handleSaveRecipe} variant="outline" className="w-full">
                                 Save
-                            </button>
+                            </Button>
                         </div>
                     )}
                 </div>
-                <div>
-                    <label className="block text-sm font-medium text-gray-700">
+                <div className="space-y-1.5">
+                    <label className="block text-sm font-medium text-ink">
                         Describe the portion you ate
                     </label>
                     <textarea
                         value={portionDescription}
                         onChange={(e) => setPortionDescription(e.target.value)}
                         placeholder="e.g., One medium-sized bowl"
-                        className="w-full p-2 border border-gray-300 rounded-md"
+                        className={textareaClass}
                         rows={2}
                     />
                 </div>
             </div>
-            <button
-                onClick={handleAnalyze}
-                disabled={loading}
-                className="w-full px-4 py-2 font-bold text-white bg-blue-600 rounded-md hover:bg-blue-700 disabled:bg-gray-400"
-            >
+            <Button onClick={handleAnalyze} disabled={loading} className="w-full">
                 {loading ? 'Analyzing...' : 'Analyze Meal'}
-            </button>
+            </Button>
 
-            {error && <p className="text-red-500">{error}</p>}
+            {error && <p className="text-sm text-signal-red">{error}</p>}
 
             {loading && <SkeletonLoader />}
 

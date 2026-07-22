@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useMutation } from 'convex/react'
 import { api } from '../../convex/_generated/api'
+import { Button } from '@/components/ui/button'
 
 interface NutritionData {
     calories: number
@@ -57,20 +58,37 @@ export default function ResultsCard({
     }
 
     return (
-        <div className="p-4 mt-4 bg-gray-100 rounded-md">
-            <h3 className="text-xl font-bold">Nutritional Information</h3>
-            <p>Calories: {data.calories}</p>
-            <p>Protein: {data.protein}g</p>
-            <p>Carbs: {data.carbs}g</p>
-            <p>Fat: {data.fat}g</p>
-            <button
+        <div className="mt-4 bg-paper px-6 pt-4 pb-6 rule-double">
+            <h3 className="text-sm font-bold uppercase tracking-wide text-ink">
+                Nutritional Information
+            </h3>
+            <div className="mt-4 rule-bold" />
+            <div className="flex items-baseline justify-between border-b-8 border-ink py-2">
+                <span className="font-sans text-xl font-bold text-ink">Calories</span>
+                <span className="font-mono text-3xl font-bold tabular-nums text-ink">
+                    {data.calories}
+                </span>
+            </div>
+            <div className="label-row">
+                <span className="label-row-label text-protein">Protein</span>
+                <span className="label-row-value">{data.protein}g</span>
+            </div>
+            <div className="label-row">
+                <span className="label-row-label text-carbs">Carbs</span>
+                <span className="label-row-value">{data.carbs}g</span>
+            </div>
+            <div className="label-row">
+                <span className="label-row-label text-fat">Fat</span>
+                <span className="label-row-value">{data.fat}g</span>
+            </div>
+            <Button
                 onClick={handleLogMeal}
                 disabled={loading || success}
-                className="w-full px-4 py-2 mt-4 font-bold text-white bg-green-600 rounded-md hover:bg-green-700 disabled:bg-gray-400"
+                className="w-full mt-4"
             >
                 {success ? 'Logged!' : loading ? 'Logging...' : 'Log this Meal'}
-            </button>
-            {error && <p className="mt-2 text-red-500">{error}</p>}
+            </Button>
+            {error && <p className="mt-2 text-sm text-signal-red">{error}</p>}
         </div>
     )
 }
