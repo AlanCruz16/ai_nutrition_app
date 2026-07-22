@@ -13,7 +13,7 @@ export default async function Page() {
 
     return (
         <div className="flex flex-col items-center justify-center min-h-screen py-2 bg-paper">
-            <main className="flex flex-col items-center justify-center w-full flex-1 px-20 text-center">
+            <main className="flex flex-col items-center justify-center w-full flex-1 px-6 text-center md:px-20">
                 <h1 className="text-6xl font-bold text-ink">
                     Welcome to <span className="text-protein">Nutrition Tracker</span>
                 </h1>

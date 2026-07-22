@@ -68,9 +68,9 @@ export default function MealLogList({
                             <Button
                                 onClick={() => handleDelete(log._id)}
                                 variant="ghost"
-                                size="icon"
+                                size="icon-lg"
                                 aria-label="Delete meal"
-                                className="shrink-0 text-signal-red hover:bg-signal-red/10 hover:text-signal-red"
+                                className="size-11 shrink-0 text-signal-red hover:bg-signal-red/10 hover:text-signal-red"
                             >
                                 <Trash2 className="h-4 w-4" />
                             </Button>
