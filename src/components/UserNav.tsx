@@ -1,6 +1,6 @@
 'use client'
 
-import { UserButton, useUser } from "@clerk/nextjs" // Or just UserButton if auth check not needed
+import { UserButton, useUser } from "@clerk/nextjs"
 
 export default function UserNav() {
     const { isSignedIn, user } = useUser();
@@ -8,11 +8,9 @@ export default function UserNav() {
     if (!isSignedIn) return null;
 
     return (
-        <div className="absolute top-4 right-4 flex items-center space-x-4">
-            {/* Optional: Show email manually if UserButton doesn't fit design, 
-                 but UserButton is best practice for Clerk */}
-            <span className="text-gray-600">{user.primaryEmailAddress?.emailAddress}</span>
-            <a href="/profile" className="text-gray-600 hover:text-gray-900 font-medium">My Profile</a>
+        <div className="absolute top-4 right-4 left-4 flex flex-wrap items-center justify-end gap-x-4 gap-y-2 sm:left-auto">
+            <span className="min-w-0 max-w-[45vw] truncate font-mono text-sm text-ink/70 sm:max-w-xs">{user.primaryEmailAddress?.emailAddress}</span>
+            <a href="/profile" className="shrink-0 text-sm font-medium text-ink/70 hover:text-ink transition-colors">My Profile</a>
             <UserButton afterSignOutUrl="/" />
         </div>
     )

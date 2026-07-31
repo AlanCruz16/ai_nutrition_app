@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import ResultsCard from './ResultsCard'
 import SkeletonLoader from './SkeletonLoader'
+import { Button } from '@/components/ui/button'
 
 interface NutritionData {
     calories: number
@@ -11,9 +12,6 @@ interface NutritionData {
     fat: number
 }
 
-// onMealLogged removed because Convex updates reactively, or we just pass handleClose logic? 
-// Actually ResultsCard calls it. We can just keep it optional or empty function if needed for UI state reset.
-// In Dashboard we removed arguments to QuickLog, so no props are passed.
 export default function QuickLog() {
     const [description, setDescription] = useState('')
     const [nutritionData, setNutritionData] = useState<NutritionData | null>(null)
@@ -62,25 +60,24 @@ export default function QuickLog() {
     }
 
     return (
-        <div className="p-8 space-y-6 bg-white rounded-lg shadow-md">
-            <h2 className="text-3xl font-bold text-center text-gray-800">Quick Log</h2>
+        <div className="space-y-4">
             <textarea
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="e.g., A bowl of oatmeal with a scoop of protein powder, a banana, and a handful of almonds"
-                className="w-full p-2 border border-gray-300 rounded-md"
+                className="w-full rounded-md border border-input bg-transparent p-3 text-sm shadow-xs outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
                 rows={4}
             />
-            <button
+            <Button
                 onClick={handleAnalyze}
                 disabled={loading}
-                className="w-full px-4 py-2 font-bold text-white bg-blue-600 rounded-md hover:bg-blue-700 disabled:bg-gray-400"
+                className="w-full"
             >
                 {loading ? 'Analyzing...' : 'Analyze Meal'}
-            </button>
+            </Button>
 
             {loading && <SkeletonLoader />}
-            {error && <p className="text-red-500">{error}</p>}
+            {error && <p className="text-sm text-signal-red">{error}</p>}
 
             {nutritionData && !loading && (
                 <ResultsCard

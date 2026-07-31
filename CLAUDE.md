@@ -41,7 +41,7 @@ Next.js 16 (App Router) + Convex (backend/DB) + Clerk (auth) + Google Gemini (AI
 
 ### Issue tracker
 
-Issues live in GitHub Issues for `AlanCruz16/ai_nutrition_app`, managed via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+Issues and specs live as markdown files under `.scratch/`. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
